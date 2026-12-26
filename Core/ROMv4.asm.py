@@ -117,7 +117,7 @@ vgaClock = 25.175e+06
 # 1. Our clock is (slightly) slower than 1/4th VGA clock. Not all monitors will
 #    accept the decreased frame rate, so we restore the frame rate to above
 #    minimum 59.94 Hz by cutting some lines from the vertical front porch.
-vFront, vPulse, vBack = 3, 2, 10+6
+vFront, vPulse, vBack = 22, 8, 35
 vgaLines = 261
 vFrontAdjust = vgaLines - int(4 * cpuClock / vgaClock * vgaLines)
 
@@ -1164,6 +1164,7 @@ ld(syncBits)                    #67
 jmp(Y,'burst')                  #68
 ld([frameY], Y)                 #69
 
+fillers(until=0x80)
 label('nopixels')
 wait(334-270)                   #66
 runVcpu(270, '---- black line', returnTo=0x1ff) #130-399
